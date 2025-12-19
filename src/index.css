@@ -1,0 +1,161 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 240 15% 4%;
+    --foreground: 60 9% 98%;
+
+    --card: 240 15% 7%;
+    --card-foreground: 60 9% 98%;
+
+    --popover: 240 15% 7%;
+    --popover-foreground: 60 9% 98%;
+
+    --primary: 165 80% 50%;
+    --primary-foreground: 240 15% 4%;
+
+    --secondary: 240 10% 12%;
+    --secondary-foreground: 60 9% 98%;
+
+    --muted: 240 10% 15%;
+    --muted-foreground: 240 5% 55%;
+
+    --accent: 280 85% 65%;
+    --accent-foreground: 60 9% 98%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 60 9% 98%;
+
+    --border: 240 10% 15%;
+    --input: 240 10% 15%;
+    --ring: 165 80% 50%;
+
+    --radius: 1rem;
+
+    /* Extended palette */
+    --emerald: 165 80% 50%;
+    --violet: 280 85% 65%;
+    --amber: 45 95% 60%;
+    --rose: 350 90% 65%;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(165 80% 50%) 0%, hsl(280 85% 65%) 100%);
+    --gradient-mesh: radial-gradient(at 40% 20%, hsl(280 85% 65% / 0.15) 0px, transparent 50%),
+                     radial-gradient(at 80% 0%, hsl(165 80% 50% / 0.12) 0px, transparent 50%),
+                     radial-gradient(at 0% 50%, hsl(280 85% 65% / 0.1) 0px, transparent 50%),
+                     radial-gradient(at 80% 50%, hsl(165 80% 50% / 0.08) 0px, transparent 50%),
+                     radial-gradient(at 0% 100%, hsl(280 85% 65% / 0.12) 0px, transparent 50%);
+    
+    /* Glass */
+    --glass-bg: hsl(240 15% 7% / 0.6);
+    --glass-border: hsl(240 10% 20% / 0.5);
+
+    /* Shadows */
+    --shadow-glow: 0 0 80px hsl(165 80% 50% / 0.12);
+    --shadow-card: 0 25px 50px -12px hsl(0 0% 0% / 0.5);
+
+    --sidebar-background: 240 15% 4%;
+    --sidebar-foreground: 60 9% 98%;
+    --sidebar-primary: 165 80% 50%;
+    --sidebar-primary-foreground: 240 15% 4%;
+    --sidebar-accent: 240 10% 12%;
+    --sidebar-accent-foreground: 60 9% 98%;
+    --sidebar-border: 240 10% 15%;
+    --sidebar-ring: 165 80% 50%;
+  }
+
+  .dark {
+    --background: 240 15% 4%;
+    --foreground: 60 9% 98%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Georgia', serif;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  ::selection {
+    background: hsl(var(--primary) / 0.3);
+    color: hsl(var(--foreground));
+  }
+}
+
+@layer utilities {
+  .gradient-text {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .gradient-mesh-bg {
+    background: var(--gradient-mesh);
+  }
+
+  .glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .text-outline {
+    -webkit-text-stroke: 1px hsl(var(--muted-foreground));
+    -webkit-text-fill-color: transparent;
+  }
+
+  .hover-lift {
+    @apply transition-all duration-500;
+  }
+  
+  .hover-lift:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-card);
+  }
+}
+
+@layer components {
+  .section-container {
+    @apply max-w-7xl mx-auto px-6 py-16 md:py-20;
+  }
+
+  .marquee {
+    animation: marquee 30s linear infinite;
+  }
+
+  .marquee:hover {
+    animation-play-state: paused;
+  }
+
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  .grid-pattern {
+    background-image: linear-gradient(hsl(var(--border) / 0.3) 1px, transparent 1px),
+                      linear-gradient(90deg, hsl(var(--border) / 0.3) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+}
